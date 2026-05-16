@@ -1,0 +1,1172 @@
+/* --- VARIABLES GLOBALES : PALETTE MIDNIGHT GOLD & CYBER --- */
+html {
+    scroll-behavior: smooth; /* C'est cette ligne qui crée la magie du glissement */
+}
+:root {
+    --bg-midnight: #050B18;    /* Fond Profond */
+    --cyan-glow: #00F2FF;      /* Accent Primaire (Énergie) */
+    --gold-premium: #FFD700;   /* Accent Éclat (Prestige) */
+    --ice-white: #E6F1FF;      /* Texte Pur Ice (Contraste) */
+    --glass: rgba(230, 241, 255, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-midnight);
+    color: var(--ice-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- NAVIGATION GLASSMORPHISM --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(5, 11, 24, 0.85); /* Midnight avec transparence */
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 242, 255, 0.15); /* Ligne fine Cyan */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ice-white);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--cyan-glow);
+    text-shadow: 0 0 15px var(--cyan-glow);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--ice-white);
+    font-weight: 500;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+/* Soulignement Or au survol */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 2px;
+    bottom: -5px; left: 0;
+    background: var(--gold-premium);
+    transition: 0.3s;
+}
+
+.nav-links li a:hover::after { width: 100%; }
+.nav-links li a:hover { color: var(--gold-premium); }
+
+.btn-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px; /* Espace entre le texte et la flèche */
+    padding: 10px 25px;
+    background: transparent;
+    color: var(--gold-premium);
+    border: 1.5px solid var(--gold-premium);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Style de la flèche */
+.btn-cv i {
+    font-size: 1.2rem;
+    transition: 0.3s ease;
+}
+
+/* Animation au survol */
+.btn-cv:hover {
+    background: var(--gold-premium);
+    color: var(--bg-midnight);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+/* La flèche fait un petit saut vers le bas au survol */
+.btn-cv:hover i {
+    transform: translateY(5px);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    /* Gradient discret pour la profondeur */
+    background: radial-gradient(circle at 80% 20%, rgba(0, 242, 255, 0.05), transparent 40%);
+}
+
+.hero-text h1 {
+    margin: 0 !important; /* Empêche le nom de remonter sur le Bonjour */
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+
+.hero-text h3 {
+    font-size: 22px;
+    color: var(--gold-premium); /* Bonjour en Or */
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+}
+
+.script-name {
+    font-size: 5.5rem;
+    font-weight: 800;
+    /* Dégradé de Blanc à Cyan pour le nom */
+    background: linear-gradient(to right, #FFFFFF, var(--cyan-glow));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 10px 0;
+    filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.3));
+}
+
+.description {
+    max-width: 550px;
+    font-size: 1.05rem;
+    color: rgba(230, 241, 255, 0.85);
+    border-left: 3px solid var(--gold-premium); /* Bordure Or */
+    padding-left: 20px;
+    margin: 25px 0;
+}
+
+/* --- PHOTO PRO AVEC GLOW --- */
+.img-box {
+    position: relative;
+    width: 380px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Forme organique */
+    border: 3px solid var(--cyan-glow);
+    z-index: 2;
+    transition: 0.5s ease;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+}
+
+/* Effet d'aura pulsante derrière la photo */
+.img-box::before {
+    content: '';
+    position: absolute;
+    width: 115%; height: 115%;
+    background: var(--cyan-glow);
+    filter: blur(50px);
+    opacity: 0.15;
+    z-index: 1;
+    animation: pulseGlow 4s infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.1); opacity: 0.25; }
+}
+
+/* --- BOUTONS --- */
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    margin-top: -5px;     /* On colle un peu plus aux icônes */
+    margin-bottom: 30px;  /* Espace avec les cartes de stats */
+}
+
+.btn-main, .btn-sub {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.btn-main {
+    background: var(--cyan-glow);
+    color: var(--bg-midnight);
+    box-shadow: 0 8px 20px rgba(0, 242, 255, 0.3);
+}
+
+.btn-sub {
+    border: 2px solid var(--gold-premium);
+    color: var(--gold-premium);
+}
+
+.btn-main:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 242, 255, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-sub:hover {
+    background: var(--gold-premium);
+    color: var(--bg-midnight);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+}
+
+/* --- SECTION RÉSEAUX SOCIAUX --- */
+/* On s'assure que le texte, les icônes et les boutons s'empilent bien */
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligne tout à gauche */
+    gap: 20px; /* Crée un espace propre entre chaque bloc */
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: -30px;    /* Augmente ce chiffre (ex: -40px) pour faire MONTER encore plus */
+    margin-bottom: 10px;  /* Espace court avant les boutons */
+    position: relative;
+    z-index: 10;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--cyan-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan-glow);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+/* Version Mobile pour que ça ne casse pas */
+@media (max-width: 991px) {
+    .hero-text { align-items: center; }
+    .hero-btns { flex-direction: column; width: 100%; }
+}
+
+/* --- SECTION STATS --- */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: -60px;
+    padding-bottom: 60px;
+    position: relative;
+    z-index: 5;
+}
+
+.stat-item {
+    background: var(--glass);
+    padding: 35px 25px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 215, 0, 0.15); /* Bordure Or discrète */
+    text-align: center;
+    min-width: 220px;
+    backdrop-filter: blur(12px);
+    transition: 0.4s ease;
+}
+
+.stat-item h2 {
+    font-size: 2.8rem;
+    color: var(--gold-premium); /* Chiffres en Or */
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.stat-item p {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cyan-glow); /* Labels en Cyan */
+    font-weight: 600;
+}
+
+.stat-item:hover {
+    border-color: var(--cyan-glow);
+    transform: translateY(-10px);
+    background: rgba(0, 242, 255, 0.04);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 991px) {
+    .hero { flex-direction: column-reverse; text-align: center; padding-top: 140px; height: auto; }
+    .hero-text { align-items: center; }
+    .script-name { font-size: 3.5rem; }
+    .description { border-left: none; border-top: 3px solid var(--gold-premium); padding: 20px 0; }
+    .img-box { width: 300px; height: 300px; margin-bottom: 40px; }
+    .stats-container { flex-direction: column; align-items: center; margin-top: 20px; }
+}
+
+/*-----Barre de Recherche-----*/
+/* --- STYLE DU BOUTON DE RECHERCHE --- */
+.search-nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+.search-form {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-family: 'Poppins', sans-serif; /* Pour garder la même police partout */
+}
+
+
+
+/* ==========================================
+   2. SECTION COMPÉTENCES (Ajouté)
+   ========================================== */
+
+/* --- SECTION COMPETENCES (Version Midnight Gold) --- */
+.competences {
+    background-color: var(--bg-midnight); /* Utilisation de ta variable globale */
+    padding: 80px 8%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main-title {
+    text-align: center;
+    color: var(--ice-white); 
+    font-size: 3rem;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.main-title span {
+    color: var(--gold-premium); /* Ton nom/titre brille en Or */
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.status-text {
+    text-align: center;
+    color: var(--cyan-glow); /* Texte de statut en Cyan pour le côté Tech */
+    margin-bottom: 50px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Grille Responsive */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Plus flexible */
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.skill-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03); /* Effet verre fumé */
+    border: 1px solid rgba(255, 215, 0, 0.1); /* Bordure Or très fine */
+    padding: 40px 30px;
+    border-radius: 20px;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold-premium);
+    /* Lueur dorée au survol */
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.15);
+}
+
+.icon {
+    font-size: 45px;
+    color: var(--gold-premium); /* Icônes en Or */
+    margin-bottom: 25px;
+    text-align: center;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+    transition: 0.5s ease;
+}
+
+.skill-card:hover .icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px var(--gold-premium));
+}
+
+.skill-card h3 {
+    color: var(--ice-white);
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--gold-premium); /* Souligné en Or */
+    padding-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.skill-card ul li {
+    color: rgba(230, 241, 255, 0.9); /* Ton blanc Ice White */
+    padding: 10px 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Les puces deviennent des flèches dorées */
+.skill-card ul li::before {
+    content: "➜"; 
+    color: var(--gold-premium);
+    margin-right: 12px;
+    font-size: 0.8rem;
+    text-shadow: 0 0 5px var(--gold-premium);
+}
+
+/* Lueur interne dynamique */
+.glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: 0.6s ease;
+}
+
+.skill-card:hover .glow {
+    opacity: 1;
+}
+
+
+
+
+/* ==========================================
+   2. SECTION CONTACT(Ajouté)
+   ========================================== */
+
+/* --- CONFIGURATION CONTACT "CYBER-SOFT" --- */
+.contact-section {
+    background-color: #050B18; /* Deep Midnight */
+    padding: 60px 10%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Sidebar d'infos */
+.contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-card-mini {
+    background: rgba(0, 242, 255, 0.03);
+    border-left: 3px solid #00F2FF; /* Barre Cyan */
+    padding: 20px;
+    color: #E6F1FF;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 4px;
+    transition: 0.4s ease;
+}
+
+.contact-card-mini:hover {
+    background: rgba(0, 242, 255, 0.05); /* Légère lueur de fond */
+    border-color: #B3CFE5; /* Bordure devient givrée */
+    box-shadow: 0 0 20px rgba(179, 207, 229, 0.2); /* Halo givré interne */
+}
+
+.contact-card-mini i {
+    color: #FFD700; /* Touche d'Or */
+}
+
+/* Éclat Or sur les icônes au survol */
+.contact-card-mini:hover i {
+    color: #FFD700; /* Force la couleur Or */
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)); /* Glow sur l'icône */
+}
+
+/* Formulaire en Verre (Glassmorphism) */
+.glass-form {
+    background: rgba(230, 241, 255, 0.02);
+    border: 1px solid rgba(0, 242, 255, 0.1);
+    padding: 35px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.glass-form input, .glass-form textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    color: #E6F1FF;
+    outline: none;
+    transition: 0.3s;
+    border-color: #FFD700; /* Devient Or comme demandé */
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2); /* Halo or très doux */
+}
+
+.glass-form input:focus {
+    border-color: #FFD700; /* Devient Or au focus */
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+}
+
+/* Bouton Cyber */
+.cyber-btn {
+    background: transparent;
+    border: 1px solid #00F2FF;
+    color: #00F2FF;
+    padding: 12px 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s;
+    width: fit-content;
+    filter: drop-shadow(0 0 8px rgba(0, 242, 255, 0.4)); /* Glow initial discret */
+    transition: all 0.5s ease;
+}
+
+.cyber-btn:hover {
+    background: #00F2FF;
+    color: #050B18;
+    border-color: #00F2FF;
+    /* Halo large et puissant (le "Bamos" effect !) */
+    box-shadow: 0 0 25px rgba(0, 242, 255, 0.6); 
+    filter: drop-shadow(0 0 15px #00F2FF); /* Glow max au survol */
+}
+
+.social-box {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.social-box a {
+    color: #E6F1FF;
+    font-size: 24px;
+    transition: 0.3s;
+}
+
+.social-box a:hover {
+    color: #FFD700;
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)); /* Glow sur l'icône */
+}
+
+/* Responsive pour tablettes et mobiles */
+@media (max-width: 850px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .input-group { grid-template-columns: 1fr; }
+}
+
+/* L'EFFET DE BRILLANCE INTERNE (Radial Gradient) */
+.glass-form {
+    /* ... tes styles actuels ... */
+    overflow: hidden; /* Garde la brillance interne */
+}
+
+.glass-form::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(179, 207, 229, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: 0.6s ease;
+}
+
+
+
+
+
+
+
+
+/* ==========================================
+   2. SECTION PROJET(Ajouté)
+   ============================================*/
+   /* --- SECTION PROJETS "CYBER-VERRE" --- */
+
+   /* --- CONFIGURATION GLOBALE --- */
+:root {
+    --bg-midnight: #050B18;
+    --gold-premium: #FFD700;
+    --cyan-glow: #00F2FF;
+    --ice-white: #E6F1FF;
+    --glass: rgba(255, 255, 255, 0.03);
+    --transition-speed: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.projets-section {
+    background-color: var(--bg-midnight);
+    padding: 100px 8%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ajout d'un halo de lumière en arrière-plan */
+.projets-section::before {
+    content: '';
+    position: absolute;
+    top: -10%; left: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* --- GRILLE DE PROJETS --- */
+.projets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- CARTES DE PROJETS (STYLE CYBER-LUXE) --- */
+.projet-card {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px; /* Plus arrondi pour le look Apple */
+    overflow: hidden;
+    transition: var(--transition-speed);
+    backdrop-filter: blur(15px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Effet de survol : Élévation + Brillance */
+.projet-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    border-color: rgba(0, 242, 255, 0.4);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 242, 255, 0.1);
+}
+
+/* --- IMAGE AVEC EFFET DE PROFONDEUR --- */
+.projet-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.projet-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: 0.8s ease;
+    filter: brightness(0.8);
+}
+
+.projet-card:hover .projet-image img {
+    transform: scale(1.15) rotate(1deg);
+    filter: brightness(1.1);
+}
+
+/* --- CONTENU TEXTUEL --- */
+.projet-content {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.projet-content h3 {
+    color: var(--ice-white);
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.projet-content p {
+    color: rgba(230, 241, 255, 0.7);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* --- TAGS TECHNOLOGIQUES --- */
+.projet-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.projet-tags span {
+    background: rgba(0, 242, 255, 0.08);
+    color: var(--cyan-glow);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.projet-tags span:hover {
+    background: var(--cyan-glow);
+    color: var(--bg-midnight);
+}
+
+/* --- STYLE "EN COURS" (OR PREMIUM) --- */
+.projet-card.en-cour {
+    border-color: rgba(255, 215, 0, 0.15);
+}
+
+.projet-card.en-cour:hover {
+    border-color: var(--gold-premium);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.1);
+}
+
+.status-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(255, 215, 0, 0.9);
+    color: var(--bg-midnight);
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Styles spécifiques à la page Projets --- */
+
+.cta-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 204, 0, 0.1);
+}
+
+.cta-section p {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #ffcc00;
+}
+
+.cta-section .cyber-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 35px;
+    background: #ffcc00;
+    color: #050B18;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.cta-section .cyber-btn:hover {
+    background: #e6b800;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+}
+
+/* Badge pour les projets "En cours" */
+.status-badge {
+    background: rgba(255, 204, 0, 0.1);
+    color: #ffcc00;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin: 10px 0;
+    border: 1px solid #ffcc00;
+}
+
+
+/* ==========================================
+   2. SECTION APROPOS(Ajouté)
+   ========================================== */
+
+   /* --- DESIGN À PROPOS "CYBER-SOFT" --- */
+.about-section {
+    padding: 60px 5%;
+    background: #050B18;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.about-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(0, 242, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+/* L'effet de lueur sur la photo */
+.profile-img-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+}
+
+.profile-img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: #050B18;
+    border: 2px solid #00F2FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #00F2FF;
+    position: relative;
+    z-index: 2;
+}
+
+.img-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #00F2FF;
+    filter: blur(20px);
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00F2FF, transparent);
+    margin: 20px 0;
+}
+
+/* Titres avec icônes */
+.mission-header, .skills-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFD700;
+    margin-bottom: 15px;
+}
+
+/* Animation des barres au survol */
+.about-card:hover {
+    border-color: rgba(0, 242, 255, 0.4);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+}
+
+
+/*Responsive*/
+/* --- NAVIGATION RESPONSIVE SANS JAVASCRIPT --- */
+
+#menu-toggle-check {
+    display: none; /* Cache la checkbox */
+}
+
+.hamburger {
+    display: none; /* Caché sur ordinateur */
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1100;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--cyan-glow);
+    transition: 0.3s ease;
+}
+
+/* Style du formulaire de recherche dans la nav */
+.search-form {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--cyan-glow);
+    border-radius: 20px;
+    padding: 2px 10px;
+}
+
+.search-form input {
+    background: transparent;
+    border: none;
+    color: var(--ice-white);
+    padding: 5px;
+    outline: none;
+    font-size: 0.8rem;
+}
+
+.search-form button {
+    background: transparent;
+    border: none;
+    color: var(--cyan-glow);
+    cursor: pointer;
+}
+
+/* --- MOBILE (Breakpoint exigé par le document) --- */
+@media (max-width: 991px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Menu caché */
+        width: 70%;
+        height: 100vh;
+        background: var(--bg-midnight);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        z-index: 1050;
+    }
+
+    /* Ouverture du menu quand on clique sur le label */
+    #menu-toggle-check:checked ~ .nav-links {
+        right: 0;
+    }
+
+    /* Animation du bouton hamburger en X */
+    #menu-toggle-check:checked ~ .nav-actions .hamburger .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    #menu-toggle-check:checked ~ .nav-actions .hamburger .bar:nth-child(2) {
+        opacity: 0;
+    }
+    #menu-toggle-check:checked ~ .nav-actions .hamburger .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+
+
+
+/* --- Styles pour le Formulaire de Demande --- */
+.demande-container {
+    padding: 120px 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.glass-form {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 204, 0, 0.2); /* Bordure dorée légère */
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+.glass-form h2 {
+    color: #ffcc00; /* Ton Gold */
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Grille pour les inputs côte à côte */
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.glass-form input, 
+.glass-form textarea, 
+.glass-form select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.glass-form input:focus, 
+.glass-form textarea:focus, 
+.glass-form select:focus {
+    border-color: #ffcc00;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.2);
+    outline: none;
+}
+
+/* Style spécifique pour le menu déroulant */
+select option {
+    background: #0f172a; /* Fond sombre pour la lisibilité */
+    color: white;
+}
+
+.cyber-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    background: transparent;
+    border: 2px solid #ffcc00;
+    color: #ffcc00;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cyber-btn:hover {
+    background: #ffcc00;
+    color: #000;
+    box-shadow: 0 0 25px rgba(255, 204, 0, 0.5);
+    transform: translateY(-3px);
+}
+
+/* --- RESPONSIVE : Mobile --- */
+@media (max-width: 768px) {
+    .input-group {
+        grid-template-columns: 1fr; /* Les inputs s'empilent sur mobile */
+    }
+    .demande-container {
+        padding: 100px 5%;
+    }
+    .glass-form {
+        padding: 25px;
+    }
+}
+
+/* ==========================================================================
+   STYLES POUR LE PIED DE PAGE (FOOTER)
+   ========================================================================== */
+.cyber-footer {
+    background: rgba(5, 11, 24, 0.95);
+    border-top: 1px solid rgba(0, 243, 255, 0.1);
+    padding: 50px 5% 20px;
+    margin-top: 80px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+.footer-info .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #E6F1FF;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+.footer-info .logo span { color: #00f3ff; }
+.footer-desc { color: #B4C6EF; font-size: 0.95rem; line-height: 1.6; margin: 0; }
+.footer-grid h3 { color: #00f3ff; font-size: 1.2rem; margin-top: 0; margin-bottom: 20px; position: relative; }
+.footer-links ul { list-style: none; padding: 0; margin: 0; }
+.footer-links ul li { margin-bottom: 12px; }
+.footer-links ul li a { color: #B4C6EF; text-decoration: none; transition: 0.3s; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+.footer-links ul li a:hover { color: #00f3ff; transform: translateX(5px); }
+.footer-contact p { color: #B4C6EF; font-size: 0.95rem; margin: 0 0 12px 0; display: flex; align-items: center; gap: 10px; }
+.footer-divider { border: 0; height: 1px; background: rgba(0, 243, 255, 0.1); margin: 30px 0 20px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; color: #B4C6EF; font-size: 0.9rem; }
+.footer-bottom p { margin: 0; }
+.footer-bottom span { color: #00f3ff; font-weight: 600; }
+.cyber-signature i { color: #ff0032; }
+
+@media (max-width: 768px) {
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+}
