@@ -1,31 +1,34 @@
-<?php 
-// Inclusion obligatoire du fichier de fonctions globales
-require_once 'fonctions/fonction.php'; 
+<?php
+// index.php
+require_once('fonctions.php');
+require_once('config/connexion.php');
 
-// Variable vivante : Salutation dynamique calée sur l'heure de Dakar
+// Journalisation de la visite
+enregistrer_visite($bdd, 'index.php');
+
+// Calcul dynamique du message de salutation
 date_default_timezone_set('Africa/Dakar');
-$heure = (int)date('H');
-$salutation = ($heure >= 18) ? "Bonsoir" : "Bonjour";
+$heure = (int) date('H');
+if ($heure < 12)       $salutation = "Bonjour";
+elseif ($heure < 18)   $salutation = "Bon après-midi";
+else                   $salutation = "Bonsoir";
 
-// Données de présentation de ton profil (Facile à maintenir)
-$prenom = "FATOU";
-$nom = "GUEYE";
-$filiere = "Étudiante en Génie Logiciel à l'ESTM";
-$description = "Passionnée par le <strong>developpement web</strong> et la <strong>cybersécurité</strong>, je conçois des solutions innovantes et sécurisées pour dynamiser le marché technologique à Dakar. Mon expertise allie optimisation de données et rigueur technique.";
+$prenom      = "Fatou";
+$nom         = "Gueye";
+$filiere     = "Étudiante en Génie Logiciel à l'ESTM";
+$description = "Passionnée par le développement web, l'administration système et la cybersécurité, je conçois des solutions fiables, modernes et sécurisées. Mon objectif est de mettre mes compétences au service de projets innovants.";
 
-// Tableau associatif pour générer dynamiquement tes icônes de réseaux sociaux
 $reseaux_sociaux = [
-    ["lien" => "https://www.linkedin.com/in/fatou-gueye-faye", "icone" => "fa-brands fa-linkedin-in"],
-    ["lien" => "https://github.com/fahh-G", "icone" => "fa-brands fa-github"],
-    ["lien" => "https://www.instagram.com/ton-profil", "icone" => "fa-brands fa-instagram"],
-    ["lien" => "https://twitter.com/ton-profil", "icone" => "fa-brands fa-twitter"]
+    ['lien' => 'https://www.linkedin.com/in/fatou-gueye-faye', 'icone' => 'fa-brands fa-linkedin-in'],
+    ['lien' => 'https://github.com/fahh-G',                    'icone' => 'fa-brands fa-github'],
+    ['lien' => 'https://www.instagram.com/',                  'icone' => 'fa-brands fa-instagram'],
+    ['lien' => 'https://twitter.com/',                        'icone' => 'fa-brands fa-x-twitter'],
 ];
 
-// Tableau associatif pour générer dynamiquement tes compteurs / statistiques
 $statistiques = [
-    ["chiffre" => "3+", "label" => "Années d'Études"],
-    ["chiffre" => "07+", "label" => "Projets Réalisés"],
-    ["chiffre" => "05+", "label" => "Technologies Maîtrisées"]
+    ['chiffre' => '3+', 'label' => "Années d'études"],
+    ['chiffre' => '7+', 'label' => 'Projets réalisés'],
+    ['chiffre' => '5+', 'label' => 'Technologies maîtrisées'],
 ];
 ?>
 <!DOCTYPE html>
@@ -33,62 +36,57 @@ $statistiques = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($prenom) . ' ' . htmlspecialchars($nom) ?> | Portfolio</title>
+    <title><?= h($prenom . ' ' . $nom) ?> | Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <?php require_once 'composants/navigation.php'; ?>
+    <?php if (file_exists('composants/navigation.php')) require_once 'composants/navigation.php'; ?>
 
     <main>
         <section class="hero">
             <div class="hero-text" id="a-propos">
-                <h3 class="greeting"><?= htmlspecialchars($salutation) ?>, je suis</h3>
-                <h1 class="script-name"><?= htmlspecialchars($prenom) ?> <span><?= htmlspecialchars($nom) ?></span></h1>
-                <h4 class="typing-text"><?= htmlspecialchars($filiere) ?></h4>
-                <p class="description">
-                    <?= $description // Non échappé ici car contient des balises <strong> volontaires ?>
-                </p>
+                <h3 class="greeting"><?= h($salutation) ?>, je suis</h3>
+                <h1 class="script-name"><?= h($prenom) ?> <span><?= h($nom) ?></span></h1>
+                <h4 class="typing-text"><?= h($filiere) ?></h4>
+                <p class="description"><?= h($description) ?></p>
 
                 <div class="social-icons">
-                    <?php foreach ($reseaux_sociaux as $reseau): ?>
-                        <a href="<?= htmlspecialchars($reseau['lien']) ?>" target="_blank" rel="noopener noreferrer">
-                            <i class="<?= htmlspecialchars($reseau['icone']) ?>"></i>
+                    <?php foreach ($reseaux_sociaux as $reseau) : ?>
+                        <a href="<?= h($reseau['lien']) ?>" target="_blank" rel="noopener noreferrer">
+                            <i class="<?= h($reseau['icone']) ?>"></i>
                         </a>
                     <?php endforeach; ?>
                 </div>
 
                 <div class="hero-btns">
-                    <a href="contact.php" class="btn-main">Embauche moi</a>
+                    <a href="contact.php" class="btn-main">Me contacter</a>
                     <a href="projet.php" class="btn-sub">Voir mes projets</a>
                 </div>
             </div>
 
             <div class="img-box">
                 <div class="glow-circle"></div>
-                <img src="images/ma-photo.jpg" alt="<?= htmlspecialchars($prenom) . ' ' . htmlspecialchars($nom) ?>">
+                <img src="images/ma-photo.jpg" alt="<?= h($prenom . ' ' . $nom) ?>">
             </div>
         </section>
 
         <section class="stats-container">
-            <?php 
-            $total_stats = count($statistiques);
-            foreach ($statistiques as $index => $stat): 
-            ?>
+            <?php $total = count($statistiques); ?>
+            <?php foreach ($statistiques as $i => $stat) : ?>
                 <div class="stat-item">
-                    <h2><?= htmlspecialchars($stat['chiffre']) ?></h2>
-                    <p><?= htmlspecialchars($stat['label']) ?></p>
+                    <h2><?= h($stat['chiffre']) ?></h2>
+                    <p><?= h($stat['label']) ?></p>
                 </div>
-                <?php if ($index < $total_stats - 1): ?>
+                <?php if ($i < $total - 1) : ?>
                     <div class="divider"></div>
                 <?php endif; ?>
             <?php endforeach; ?>
         </section>
     </main>
 
-    <?php require_once 'composants/pied-de-page.php'; ?>
-
+    <?php if (file_exists('composants/footer.php')) require_once 'composants/footer.php'; ?>
 </body>
 </html>

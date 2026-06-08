@@ -1,14 +1,12 @@
-<?php
-// Récupération dynamique de l'année en cours pour le Copyright
-$annee_actuelle = date('Y');
-?>
+<?php $annee_actuelle = date('Y'); ?>
 <footer class="cyber-footer">
     <div class="footer-container">
         <div class="footer-grid">
             <div class="footer-info">
                 <div class="logo">FATOU<span>.G</span></div>
                 <p class="footer-desc">
-                    Étudiante en Génie Logiciel & Administration Réseau. Conception de solutions applicatives robustes et sécurisées.
+                    Étudiante en Génie Logiciel & Administration Réseau.
+                    Conception de solutions applicatives robustes et sécurisées.
                 </p>
             </div>
 
@@ -17,7 +15,7 @@ $annee_actuelle = date('Y');
                 <ul>
                     <li><a href="index.php"><i class="fas fa-chevron-right"></i> Accueil</a></li>
                     <li><a href="apropos.php"><i class="fas fa-chevron-right"></i> À Propos</a></li>
-                    <li><a href="Competences.php"><i class="fas fa-chevron-right"></i> Compétences</a></li>
+                    <li><a href="competences.php"><i class="fas fa-chevron-right"></i> Compétences</a></li>
                     <li><a href="projet.php"><i class="fas fa-chevron-right"></i> Projets</a></li>
                     <li><a href="contact.php"><i class="fas fa-chevron-right"></i> Contact</a></li>
                 </ul>
@@ -37,8 +35,8 @@ $annee_actuelle = date('Y');
         <hr class="footer-divider">
 
         <div class="footer-bottom">
-            <p>&copy; <?= $annee_actuelle ?> <span>Fatou Gueye Faye</span>. Tous droits réservés.</p>
-            <p class="cyber-signature">Designed with <i class="fas fa-code"></i> & <i class="fas fa-heart"></i></p>
+            <p>&copy; <?= (int)$annee_actuelle ?> <span>Fatou Gueye Faye</span>. Tous droits réservés.</p>
+            <p class="cyber-signature">Designed with <i class="fas fa-code"></i> &amp; <i class="fas fa-heart"></i></p>
         </div>
     </div>
 </footer>

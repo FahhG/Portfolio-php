@@ -1,44 +1,61 @@
-<?php 
-// Inclusion obligatoire du fichier de fonctions globales
-require_once 'fonctions/fonction.php'; 
+<?php
+// ============================================================
+// demande.php — Formulaire de demande de projet (Exigence 4.4)
+// Table demandes_projet : nom, email, type_projet, description, budget
+// ============================================================
+require_once 'fonctions.php';
+require_once 'config/connexion.php';
 
-// Initialisation des variables pour conserver les valeurs du formulaire 
-$client = "";
-$email = "";
-$service = "";
-$budget = "";
-$delai = "";
-$description = "";
+enregistrer_visite($bdd, 'demande.php');
+$csrf = generer_csrf();
 
-// Initialisation des messages d'état pour l'utilisateur
-$erreur = "";
-$succes = "";
+$client = $email = $service = $budget = $description = '';
+$erreur = $succes = '';
 
-// Traitement du formulaire lors de la soumission Méthode POST
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    
-    // Récupération et nettoyage strict des données en utilisant notre fonction de sécurité globale
-    $client = isset($_POST['client']) ? echapper($_POST['client']) : '';
-    $email = isset($_POST['email_pro']) ? echapper($_POST['email_pro']) : '';
-    $service = isset($_POST['service']) ? echapper($_POST['service']) : '';
-    $budget = isset($_POST['budget']) ? echapper($_POST['budget']) : '';
-    $delai = isset($_POST['delai']) ? echapper($_POST['delai']) : '';
-    $description = isset($_POST['description']) ? echapper($_POST['description']) : '';
+$services_autorises = ['web', 'cyber', 'network'];
 
-    // Validation des champs essentiels obligatoires
-    if (empty($client) || empty($email) || empty($service) || empty($description)) {
-        $erreur = "Veuillez remplir tous les champs obligatoires marqués d'un astérisque.";
-    } 
-    // Validation syntaxique de l'adresse email
-    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreur = "L'adresse email professionnelle saisie n'est pas valide.";
-    } 
-    // Si la validation passe haut la main
-    else {
-        $succes = "Votre demande de projet a bien été enregistrée ! Merci pour votre confiance " . $client . ".";
-        
-        // Réinitialisation des champs après succès pour vider le formulaire
-        $client = $email = $service = $budget = $delai = $description = "";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    if (!verifier_csrf($_POST['csrf_token'] ?? '')) {
+        $erreur = "Erreur de sécurité : session expirée. Veuillez réessayer.";
+    } else {
+        $client      = trim($_POST['client']      ?? '');
+        $email       = trim($_POST['email_pro']   ?? '');
+        $service     = trim($_POST['service']     ?? '');
+        $budget      = trim($_POST['budget']      ?? '');
+        $description = trim($_POST['description'] ?? '');
+
+        if (empty($client) || empty($email) || empty($service) || empty($description)) {
+            $erreur = "Veuillez remplir tous les champs obligatoires (*).";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreur = "L'adresse email n'est pas valide.";
+        } elseif (!in_array($service, $services_autorises, true)) {
+            $erreur = "Type de service invalide.";
+        } elseif (strlen($description) < 20) {
+            $erreur = "La description doit contenir au moins 20 caractères.";
+        } else {
+            try {
+                $sql  = "INSERT INTO demandes_projet (nom, email, type_projet, description, budget)
+                         VALUES (:nom, :email, :type_projet, :description, :budget)";
+                $stmt = $bdd->prepare($sql);
+                $stmt->execute([
+                    ':nom'         => $client,
+                    ':email'       => $email,
+                    ':type_projet' => $service,
+                    ':description' => $description,
+                    ':budget'      => $budget !== '' ? $budget : null,
+                ]);
+
+                $succes = "Votre demande a bien été enregistrée ! Merci, " . h($client) . ".";
+                $client = $email = $service = $budget = $description = '';
+                renouveler_csrf();
+                $csrf = generer_csrf();
+
+            } catch (PDOException $e) {
+                error_log('[DEMANDE] ' . $e->getMessage());
+                $erreur = "Erreur technique : impossible d'enregistrer la demande.";
+            }
+        }
     }
 }
 ?>
@@ -48,66 +65,45 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demande de Projet | Fatou Gueye Faye</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #050B18;
-            margin: 0;
-        }
-        /* Styles pour l'intégration des alertes dynamiques */
         .alert { padding: 15px; margin-bottom: 20px; border-radius: 8px; font-weight: 600; text-align: center; }
-        .alert-error { background-color: rgba(255, 0, 50, 0.15); border: 1px solid #ff0032; color: #ff4d6d; }
-        .alert-success { background-color: rgba(0, 243, 255, 0.15); border: 1px solid #00f3ff; color: #00f3ff; }
+        .alert-error   { background: rgba(255,0,50,.15);  border: 1px solid #ff0032; color: #ff4d6d; }
+        .alert-success { background: rgba(0,243,255,.15); border: 1px solid #00f3ff; color: #00f3ff; }
     </style>
 </head>
 <body>
 
 <?php require_once 'composants/navigation.php'; ?>
 
-<main class="demande-container" style="padding-top: 120px; padding-bottom: 50px;">
+<main class="demande-container">
     <form action="demande.php" method="POST" class="glass-form">
-        <h2><i class="fas fa-file-signature"></i> Nouvelle Demande</h2>
-        
-        <?php if (!empty($erreur)): ?>
-            <div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> <?= $erreur ?></div>
-        <?php endif; ?>
+        <input type="hidden" name="csrf_token" value="<?= h($csrf) ?>">
 
-        <?php if (!empty($succes)): ?>
-            <div class="alert alert-success"><i class="fas fa-check-circle"></i> <?= $succes ?></div>
-        <?php endif; ?>
-        
-        <div class="input-group">
-            <label for="client" style="display:none;">Nom ou Entreprise</label>
-            <input type="text" name="client" id="client" placeholder="Nom ou Entreprise *" value="<?= $client ?>" required>
-            
-            <label for="email_pro" style="display:none;">Email professionnel</label>
-            <input type="email" name="email_pro" id="email_pro" placeholder="Email professionnel *" value="<?= $email ?>" required>
-        </div>
+        <h2><i class="fas fa-file-signature"></i> Nouvelle Demande de Projet</h2>
 
-        <label for="service" style="display:none;">Service recherché</label>
-        <select name="service" id="service" required>
+        <?php if ($erreur) : ?><div class="alert alert-error"><?= h($erreur) ?></div><?php endif; ?>
+        <?php if ($succes) : ?><div class="alert alert-success"><?= h($succes) ?></div><?php endif; ?>
+
+        <input type="text"  name="client"    placeholder="Nom ou Entreprise *"        value="<?= h($client) ?>"  required>
+        <input type="email" name="email_pro" placeholder="Email professionnel *"       value="<?= h($email)  ?>"  required>
+
+        <select name="service" required>
             <option value="" disabled <?= empty($service) ? 'selected' : '' ?>>Quel service recherchez-vous ? *</option>
-            <option value="web" <?= $service === 'web' ? 'selected' : '' ?>>Développement Web (PHP/MySQL)</option>
-            <option value="cyber" <?= $service === 'cyber' ? 'selected' : '' ?>>Audit de Sécurité / Cryptographie</option>
-            <option value="network" <?= $service === 'network' ? 'selected' : '' ?>>Administration Réseau / Windows Server</option>
+            <option value="web"     <?= $service === 'web'     ? 'selected' : '' ?>>Développement Web (PHP/MySQL)</option>
+            <option value="cyber"   <?= $service === 'cyber'   ? 'selected' : '' ?>>Audit de Sécurité</option>
+            <option value="network" <?= $service === 'network' ? 'selected' : '' ?>>Administration Réseau</option>
         </select>
 
-        <div class="input-group">
-            <input type="text" name="budget" placeholder="Budget estimé (FCFA)" value="<?= $budget ?>">
-            <input type="text" name="delai" placeholder="Délai souhaité (ex: 1 mois)" value="<?= $delai ?>">
-        </div>
+        <input type="text" name="budget" placeholder="Budget estimé (FCFA)" value="<?= h($budget) ?>">
+        <textarea name="description" placeholder="Décrivez votre besoin en détail * (20 caractères minimum)" rows="5" required><?= h($description) ?></textarea>
 
-        <label for="description" style="display:none;">Description du besoin</label>
-        <textarea name="description" id="description" placeholder="Décrivez votre besoin en détail... *" rows="5" required><?= $description ?></textarea>
-        
         <button type="submit" class="cyber-btn">Envoyer ma demande</button>
     </form>
 </main>
 
 <?php require_once 'composants/footer.php'; ?>
-
 </body>
 </html>

@@ -1170,3 +1170,18 @@ select option {
 @media (max-width: 768px) {
     .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
 }
+/* Style pour la zone de texte (input) de recherche */
+.search-box input {
+    background-color: #0d1117; /* Un gris très sombre, presque noir */
+    border: 1px solid #00f3ff; /* Bordure cyan pour le style "cyber" */
+    color: #ffffff;            /* Texte en blanc */
+    padding: 10px 15px;
+    border-radius: 5px;
+    outline: none;             /* Enlève la bordure bleue par défaut du navigateur */
+}
+
+/* Optionnel : Change la couleur quand on clique dedans */
+.search-box input:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 5px #00f3ff;
+}
