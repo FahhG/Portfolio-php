@@ -1,0 +1,11 @@
+# Exclure les fichiers de configuration contenant les mots de passe
+config/connexion.php
+
+# Exclure les dossiers temporaires ou système
+.DS_Store
+nbproject/
+.vscode/
+
+# Exclure les fichiers de logs ou temporaires
+*.log
+temp/
